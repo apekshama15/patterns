@@ -160,3 +160,99 @@ function pascalTriangle(n) {
 }
 
 pascalTriangle(5);
+
+console.log("----------------------------------");
+
+
+function hollowSquare(n) {
+
+    for (let i = 1; i <= n; i++) {
+
+        let pattern = "";
+
+        for (let j = 1; j <= n; j++) {
+
+            if (i == 1 || i == n || j == 1 || j == n) {
+                pattern += "* ";
+            } 
+            else {
+                pattern += "  ";
+            }
+        }
+
+        console.log(pattern);
+    }
+}
+
+hollowSquare(5);
+console.log("----------------------------------");
+
+
+
+function hourglass(n) {
+
+    
+    for (let i = n; i >= 1; i--) {
+
+        let pattern = "";
+
+        for (let j = 1; j <= n - i; j++) {
+            pattern += "  ";
+        }
+
+        for (let j = 1; j <= (2 * i - 1); j++) {
+            pattern += "* ";
+        }
+
+        console.log(pattern);
+    }
+
+    
+    for (let i = 2; i <= n; i++) {
+
+        let pattern = "";
+
+        for (let j = 1; j <= n - i; j++) {
+            pattern += "  ";
+        }
+
+        for (let j = 1; j <= (2 * i - 1); j++) {
+            pattern += "* ";
+        }
+
+        console.log(pattern);
+    }
+}
+
+hourglass(5);
+
+console.log("----------------------------------");
+
+
+function zigzag(n) {
+
+    let pattern = "";
+
+    for (let i = 1; i <= 3; i++) {
+
+        for (let j = 1; j <= n; j++) {
+
+            if (
+                (i == 1 && j % 4 == 2) ||
+                (i == 3 && j % 4 == 0) ||
+                (i == 2 && j % 2 == 0)
+            ) {
+                pattern += "* ";
+            } 
+            else {
+                pattern += "  ";
+            }
+        }
+
+        pattern += "\n";
+    }
+
+    console.log(pattern);
+}
+
+zigzag(9);
